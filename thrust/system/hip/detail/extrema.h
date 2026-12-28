@@ -183,8 +183,10 @@ namespace __extrema
                                                     debug_sync),
                                     "extrema failed on 1st step");
 
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         size_t storage_size = temp_storage_bytes + sizeof(T);
 
         // Allocate temporary storage.

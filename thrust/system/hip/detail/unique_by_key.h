@@ -137,8 +137,10 @@ namespace __unique_by_key
             "unique_by_key failed on 1st step");
 
         // Allocate temporary storage.
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         thrust::detail::temporary_array<thrust::detail::uint8_t, Derived>
             tmp(policy, temp_storage_bytes + sizeof(size_type));
         void *ptr = static_cast<void*>(tmp.data().get());

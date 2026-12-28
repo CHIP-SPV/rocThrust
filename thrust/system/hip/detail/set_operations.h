@@ -1057,8 +1057,10 @@ namespace __set_operations
         temp_storage_bytes = rocprim::detail::align_size(temp_storage_bytes);
 
         // Allocate temporary storage.
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         thrust::detail::temporary_array<thrust::detail::uint8_t, Derived>
             tmp(policy, temp_storage_bytes + sizeof(size_type));
         void *ptr = static_cast<void*>(tmp.data().get());

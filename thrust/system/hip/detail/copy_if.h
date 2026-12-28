@@ -99,8 +99,10 @@ namespace __copy_if
                                                     debug_sync),
                                     "copy_if failed on 1st step");
 
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         size_t storage_size = temp_storage_bytes + sizeof(size_type);
 
         // Allocate temporary storage.
@@ -160,8 +162,10 @@ namespace __copy_if
                                                     debug_sync),
                                     "copy_if failed on 1st step");
 
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         size_t storage_size = temp_storage_bytes + sizeof(size_type);
 
         // Allocate temporary storage.
