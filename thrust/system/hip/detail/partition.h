@@ -88,8 +88,10 @@ namespace __partition
                                                        debug_sync),
                                     "partition failed on 1st step");
 
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         size_t storage_size = sizeof(size_type) + temp_storage_bytes + sizeof(value_type) * num_items;
 
         // Allocate temporary storage.
@@ -159,8 +161,10 @@ namespace __partition
                                                        debug_sync),
                                     "partition failed on 1st step");
 
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         size_t storage_size = sizeof(size_type) + temp_storage_bytes + sizeof(value_type) * num_items + sizeof(bool) * num_items;
 
         // Allocate temporary storage.
@@ -283,8 +287,10 @@ namespace __partition
                                                        debug_sync),
                                     "partition failed on 1st step");
 
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         size_t storage_size = sizeof(size_type) + temp_storage_bytes + sizeof(value_type) * num_items;
 
         // Allocate temporary storage.
@@ -357,8 +363,10 @@ namespace __partition
                                                        debug_sync),
                                     "partition failed on 1st step");
 
+#ifdef __HIP_PLATFORM_SPIRV__
         // What follows the scratch space must be aligned.
         temp_storage_bytes = (temp_storage_bytes + 15) / 16 * 16;
+#endif
         size_t storage_size = sizeof(size_type) + temp_storage_bytes
                             + sizeof(value_type) * num_items + sizeof(bool) * num_items;
 
