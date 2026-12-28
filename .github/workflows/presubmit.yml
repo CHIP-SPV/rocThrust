@@ -33,7 +33,7 @@ jobs:
             source /etc/profile.d/modules.sh
           fi
           module use /space/pvelesko/modulefiles
-          module load oneapi/2025.0.4 llvm/22.0-native HIP/chipStar/main level-zero/dgpu HIP/rocPRIM/2026.04.08
+          module load oneapi/2025.0.4 llvm/22.0-native HIP/chipStar/main level-zero/dgpu
           module list
           rm -rf ~/.cache/chipStar build
           # hipcc self-locates and injects -I<its install>/include ahead of
@@ -71,6 +71,12 @@ jobs:
           grep 'thrust/version.h' /tmp/thrust-probe.out | sort -u | head -2 || true
           grep -q "hip-local/include/thrust/version.h" /tmp/thrust-probe.out \
             || { echo "ERROR: thrust resolves outside hip-local"; exit 1; }
+          # Current rocPRIM; the old module's warpSize use no longer compiles.
+          rm -rf rocprim-src rocprim-inst
+          git clone -q --depth 1 https://github.com/CHIP-SPV/rocPRIM rocprim-src
+          cmake -S rocprim-src -B rocprim-src/build -DCMAKE_CXX_COMPILER="$(which hipcc)" -DBUILD_TEST=OFF -DCMAKE_INSTALL_PREFIX="$PWD/rocprim-inst" -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+          cmake --install rocprim-src/build
+          export CMAKE_PREFIX_PATH="$PWD/rocprim-inst:$CMAKE_PREFIX_PATH"
           cmake -S . -B build \
             -DCMAKE_CXX_COMPILER="$(which hipcc)" \
             -DCMAKE_BUILD_TYPE=Release \
